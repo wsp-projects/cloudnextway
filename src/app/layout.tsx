@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   description: DEFAULT_META.description,
   keywords: DEFAULT_META.keywords,
   authors: [{ name: SITE_CONFIG.author }],
+  icons: {
+    icon: "/assets/images/favicon.png",
+    shortcut: "/assets/images/favicon.png",
+    apple: "/assets/images/favicon.png",
+  },
   openGraph: {
     type: "website",
     url: getMetadataBase()?.toString(),

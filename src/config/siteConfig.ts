@@ -33,8 +33,7 @@ export const DEFAULT_META = {
     "Cloud Next Way is a premier website design and full-stack development studio specializing in HTML5, CSS3, SCSS, WordPress, PHP, React, Next.js, WooCommerce, AI Technology, Figma, Photoshop, and Illustrator.",
   keywords:
     "Website Designing, Web Development, HTML5, CSS3, SCSS, WordPress, PHP, React, Next.js, WooCommerce, AI Technology, Photoshop, Illustrator, Figma",
-  ogImage:
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+  ogImage: "/assets/images/logo-icon.png",
 } as const;
 
 export function getActivePageFromPath(pathname: string): ActivePageKey {
