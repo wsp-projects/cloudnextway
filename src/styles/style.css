@@ -1,8 +1,3 @@
-/* ==========================================================================
-   LUMINACRAFT DIGITAL STUDIO - MASTER BRIGHT THEME STYLESHEET
-   Website Designing & Development, Full-Stack & Creative AI Studio
-   ========================================================================== */
-
 :root {
   /* Radiant Bright Theme Palette */
   --bg-primary: #FFFFFF;
@@ -72,19 +67,27 @@ body {
 ::-webkit-scrollbar {
   width: 9px;
 }
+
 ::-webkit-scrollbar-track {
   background: #F1F5F9;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 6px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary-light);
 }
 
 /* Typography Helpers */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   color: var(--text-heading);
   font-weight: 700;
@@ -334,8 +337,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes pulseGreen {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.85); opacity: 0.5; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
 }
 
 /* Hero Section */
@@ -440,8 +452,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes scrollMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 /* Services Feature Grid */
@@ -456,12 +473,35 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
 }
 
-.service-icon-box.indigo { background: #EEF2FF; color: #4F46E5; }
-.service-icon-box.pink { background: #FDF2F8; color: #EC4899; }
-.service-icon-box.cyan { background: #ECFEFF; color: #06B6D4; }
-.service-icon-box.emerald { background: #ECFDF5; color: #10B981; }
-.service-icon-box.amber { background: #FFFBEB; color: #F59E0B; }
-.service-icon-box.purple { background: #FAF5FF; color: #8B5CF6; }
+.service-icon-box.indigo {
+  background: #EEF2FF;
+  color: #4F46E5;
+}
+
+.service-icon-box.pink {
+  background: #FDF2F8;
+  color: #EC4899;
+}
+
+.service-icon-box.cyan {
+  background: #ECFEFF;
+  color: #06B6D4;
+}
+
+.service-icon-box.emerald {
+  background: #ECFDF5;
+  color: #10B981;
+}
+
+.service-icon-box.amber {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+.service-icon-box.purple {
+  background: #FAF5FF;
+  color: #8B5CF6;
+}
 
 .tech-spec-badge {
   display: inline-block;
@@ -566,7 +606,7 @@ h1, h2, h3, h4, h5, h6 {
   background: #F8FAFC;
 }
 
-.feature-check-label input:checked ~ span {
+.feature-check-label input:checked~span {
   color: var(--primary);
   font-weight: 700;
 }
@@ -642,11 +682,19 @@ h1, h2, h3, h4, h5, h6 {
   .hero-main-title {
     font-size: 2.7rem;
   }
+
   .hero-bright-section {
     padding-top: 110px;
     min-height: auto;
   }
-  #cursorDot, #cursorRing {
+
+  #cursorDot,
+  #cursorRing {
     display: none !important;
   }
+}
+
+.logo {
+  width: 220px;
+  object-fit: contain;
 }

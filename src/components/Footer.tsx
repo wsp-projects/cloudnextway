@@ -29,12 +29,9 @@ export function Footer() {
         <div className="container-fluid px-lg-5">
           <div className="row g-5 mb-5">
             <div className="col-lg-4">
-              <Link href="/" className="brand-logo-wrap mb-3 d-inline-flex">
-                <span className="brand-name fs-3">
-                  {site.brandFirst}
-                  <span>{site.brandSecond}</span>
-                </span>
-              </Link>
+              <Link href="/">
+              <img src="/assets/images/logo.png" alt={site.brandFirst} className="logo" />
+            </Link>
               <p className="text-muted mb-4 max-w-400">
                 A bespoke digital design and full-stack engineering studio transforming modern brands through Figma, Adobe CC, React, Next.js, WordPress, WooCommerce, and AI technology.
               </p>

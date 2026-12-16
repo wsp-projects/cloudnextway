@@ -48,22 +48,8 @@ export function Header() {
         <div className="container-fluid px-lg-5">
           <div className="d-flex align-items-center justify-content-between">
             {/* Brand Logo */}
-            <Link href="/" className="brand-logo-wrap">
-              <svg className="brand-icon-svg" viewBox="0 0 40 40" fill="none">
-                <rect width="40" height="40" rx="12" fill="url(#navBrandGrad)" />
-                <defs>
-                  <linearGradient id="navBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#4F46E5" />
-                    <stop offset="100%" stopColor="#EC4899" />
-                  </linearGradient>
-                </defs>
-                <circle cx="20" cy="20" r="7" fill="#FFFFFF" />
-                <path d="M12 14 L28 14 L20 26 Z" fill="rgba(255,255,255,0.3)" />
-              </svg>
-              <span className="brand-name">
-                {site.brandFirst}
-                <span>{site.brandSecond}</span>
-              </span>
+            <Link href="/">
+              <img src="/assets/images/logo.png" alt={site.brandFirst} className="logo" />
             </Link>
 
             {/* Desktop Navigation Links */}
