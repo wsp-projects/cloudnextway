@@ -121,6 +121,14 @@ export function Footer() {
                 <div className="text-muted" style={{ fontSize: "0.75rem" }}>
                   {site.regionMode}
                 </div>
+                <a
+                  href={site.phoneHref}
+                  className="d-inline-flex align-items-center gap-2 text-heading text-decoration-none fw-bold mt-2"
+                  style={{ fontSize: "0.78rem" }}
+                >
+                  <i className="bi bi-telephone-fill text-primary" />
+                  <span>{site.phone}</span>
+                </a>
               </div>
             </div>
           </div>

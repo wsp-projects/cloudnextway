@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/config/siteConfig";
 export const metadata: Metadata = {
   title: `About Us | ${SITE_CONFIG.fullName}`,
   description:
-    "Meet the creative minds behind LuminaCraft Digital Studio: UI/UX designers, WordPress developers, React engineers, and AI specialists.",
+    "Meet the creative minds behind Cloud Next Way Studio: UI/UX designers, WordPress developers, React engineers, and AI specialists.",
 };
 
 const TEAM_MEMBERS = [

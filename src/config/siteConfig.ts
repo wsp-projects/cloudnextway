@@ -6,14 +6,18 @@ export interface NavItem {
   href: string;
 }
 
+const SITE_PHONE = process.env.NEXT_PUBLIC_SITE_PHONE || "+1 (888) 555-099";
+
 export const SITE_CONFIG = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  brandFirst: "NextWay",
-  brandSecond: "Craft",
-  name: "NextWayCraft",
-  fullName: "NextWay Digital Studio",
-  author: "NextWay Digital Studio",
-  email: "hello@nextway.com",
+  brandFirst: "CloudNext",
+  brandSecond: "Way",
+  name: "cloudnextway",
+  fullName: "Cloud Next Way",
+  author: "Cloud Next Way",
+  email: "info@cloudnextway.com",
+  phone: SITE_PHONE,
+  phoneHref: `tel:${SITE_PHONE.replace(/[^+\d]/g, "")}`,
   hubs: "San Francisco • London • Tokyo",
   labLocations: "San Francisco, CA & London, UK",
   availability: "Available for Hire",
@@ -24,9 +28,9 @@ export const SITE_CONFIG = {
 } as const;
 
 export const DEFAULT_META = {
-  title: "LuminaCraft Digital | Web Design, Modern Development & Creative AI Studio",
+  title: "Cloud Next Way | Web Design, Modern Development & Creative AI Studio",
   description:
-    "LuminaCraft Digital is a premier website design and full-stack development studio specializing in HTML5, CSS3, SCSS, WordPress, PHP, React, Next.js, WooCommerce, AI Technology, Figma, Photoshop, and Illustrator.",
+    "Cloud Next Way is a premier website design and full-stack development studio specializing in HTML5, CSS3, SCSS, WordPress, PHP, React, Next.js, WooCommerce, AI Technology, Figma, Photoshop, and Illustrator.",
   keywords:
     "Website Designing, Web Development, HTML5, CSS3, SCSS, WordPress, PHP, React, Next.js, WooCommerce, AI Technology, Photoshop, Illustrator, Figma",
   ogImage:
@@ -54,23 +58,18 @@ export function getNavItems(activePage: ActivePageKey): NavItem[] {
       href: activePage === "home" ? "#hero" : "/",
     },
     {
-      key: "home-services",
-      label: "Services",
-      href: sectionUrl("services", activePage),
-    },
-    {
       key: "home-workspace",
       label: "Design & Code",
       href: sectionUrl("workspace", activePage),
     },
-    {
-      key: "home-portfolio",
-      label: "Portfolio",
-      href: sectionUrl("portfolio", activePage),
-    },
+    // {
+    //   key: "home-portfolio",
+    //   label: "Portfolio",
+    //   href: sectionUrl("portfolio", activePage),
+    // },
     {
       key: "services",
-      label: "All Services",
+      label: "Services",
       href: "/services",
     },
     {

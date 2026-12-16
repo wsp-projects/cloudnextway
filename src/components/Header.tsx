@@ -67,6 +67,14 @@ export function Header() {
 
             {/* Right Action Pill & CTA */}
             <div className="d-flex align-items-center gap-3">
+              <a
+                href={site.phoneHref}
+                className="d-none d-xxl-inline-flex align-items-center gap-2 text-heading text-decoration-none font-mono small fw-semibold"
+              >
+                <i className="bi bi-telephone-fill text-primary" />
+                <span>{site.phone}</span>
+              </a>
+
               <Link href={cta.href} className="btn btn-primary-gradient d-none d-sm-inline-flex">
                 <span>{cta.label}</span>
                 <i className="bi bi-arrow-right" />
@@ -100,6 +108,14 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
+              <a
+                href={site.phoneHref}
+                className="nav-link-bright d-flex align-items-center gap-2"
+                onClick={() => setMobileOpen(false)}
+              >
+                <i className="bi bi-telephone-fill text-primary" />
+                <span>{site.phone}</span>
+              </a>
               <Link
                 href={cta.href}
                 className="btn btn-primary-gradient w-100 mt-2"

@@ -5,7 +5,7 @@ import { ContactPageForm } from "@/components/ContactPageForm";
 export const metadata: Metadata = {
   title: `Contact Us & Start a Project | ${SITE_CONFIG.fullName}`,
   description:
-    "Reach out to LuminaCraft Digital Studio for web design, Next.js apps, WooCommerce stores, and AI technology integrations.",
+    "Reach out to Cloud Next Way Studio for web design, Next.js apps, WooCommerce stores, and AI technology integrations.",
 };
 
 export default function ContactPage() {
@@ -47,6 +47,22 @@ export default function ContactPage() {
                     <div className="text-heading">{SITE_CONFIG.email}</div>
                     <div className="text-muted" style={{ fontSize: "0.8rem" }}>
                       Average reply: &lt; 4 hours
+                    </div>
+                  </div>
+
+                  <div className="p-3 bg-light rounded-3 border border-light">
+                    <div className="text-primary fw-bold mb-1">
+                      <i className="bi bi-telephone-fill me-2" />
+                      CALL US
+                    </div>
+                    <a
+                      href={SITE_CONFIG.phoneHref}
+                      className="text-heading text-decoration-none"
+                    >
+                      {SITE_CONFIG.phone}
+                    </a>
+                    <div className="text-muted" style={{ fontSize: "0.8rem" }}>
+                      Mon - Fri &bull; Direct studio line
                     </div>
                   </div>
 

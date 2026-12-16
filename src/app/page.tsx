@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: DEFAULT_META.description,
   keywords: DEFAULT_META.keywords,
   openGraph: {
-    title: "LuminaCraft Digital | Web Design & Full-Stack AI Studio",
+    title: "Cloud Next Way | Web Design & Full-Stack AI Studio",
     description:
       "Crafting bespoke websites, headless e-commerce, and creative AI experiences with React, Next.js, WordPress, WooCommerce, and Figma.",
     images: [{ url: DEFAULT_META.ogImage }],
@@ -289,6 +289,19 @@ export default function HomePage() {
                   <div>
                     <div className="text-muted">DIRECT INQUIRIES:</div>
                     <div className="fw-bold text-heading">{SITE_CONFIG.email}</div>
+                  </div>
+                </div>
+
+                <div className="d-flex align-items-center gap-3 p-3 bg-white rounded-3 shadow-sm border border-light">
+                  <i className="bi bi-telephone-fill text-primary fs-3" />
+                  <div>
+                    <div className="text-muted">CALL US DIRECTLY:</div>
+                    <a
+                      href={SITE_CONFIG.phoneHref}
+                      className="fw-bold text-heading text-decoration-none"
+                    >
+                      {SITE_CONFIG.phone}
+                    </a>
                   </div>
                 </div>
 
