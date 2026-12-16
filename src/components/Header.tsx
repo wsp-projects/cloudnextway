@@ -69,7 +69,7 @@ export function Header() {
             <div className="d-flex align-items-center gap-3">
               <a
                 href={site.phoneHref}
-                className="d-none d-xxl-inline-flex align-items-center gap-2 text-heading text-decoration-none font-mono small fw-semibold"
+                className="d-none d-xl-inline-flex align-items-center gap-2 text-heading text-decoration-none font-mono small fw-semibold"
               >
                 <i className="bi bi-telephone-fill text-primary" />
                 <span>{site.phone}</span>
