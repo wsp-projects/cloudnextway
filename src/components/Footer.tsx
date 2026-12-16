@@ -137,14 +137,6 @@ export function Footer() {
             <div>
               &copy; {site.copyrightYear} {site.fullName}. All rights reserved.
             </div>
-            <div className="d-flex gap-4">
-              <Link href="/contact" className="text-muted text-decoration-none">
-                Privacy Policy
-              </Link>
-              <Link href="/contact" className="text-muted text-decoration-none">
-                Terms of Service
-              </Link>
-            </div>
           </div>
         </div>
       </footer>
