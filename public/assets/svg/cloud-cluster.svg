@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" id="cloudClusterSvg">
+  <defs>
+    <filter id="cloudGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="cubeGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="cubeGradB" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="500" height="500" rx="20" fill="#080c14" />
+
+  <!-- Background Orbit Grid -->
+  <circle cx="250" cy="250" r="190" fill="none" stroke="rgba(56, 189, 248, 0.15)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="250" cy="250" r="120" fill="none" stroke="rgba(129, 140, 248, 0.2)" stroke-width="1.5" stroke-dasharray="4 8"/>
+
+  <!-- Connecting Isometric Network Lines -->
+  <g stroke="rgba(56, 189, 248, 0.35)" stroke-width="2" stroke-dasharray="4 4" fill="none">
+    <line x1="250" y1="140" x2="150" y2="280"/>
+    <line x1="250" y1="140" x2="350" y2="280"/>
+    <line x1="150" y1="280" x2="350" y2="280"/>
+    <line x1="250" y1="230" x2="250" y2="360"/>
+  </g>
+
+  <!-- 3D Isometric Kubernetes Node 1 (Apex Master Node) -->
+  <g transform="translate(250, 140)" class="iso-cube cube-master" filter="url(#cloudGlow)">
+    <!-- Top Face -->
+    <polygon points="0,-35 30,-18 0,0 -30,-18" fill="#38bdf8" />
+    <!-- Left Face -->
+    <polygon points="-30,-18 0,0 0,35 -30,17" fill="#0284c7" />
+    <!-- Right Face -->
+    <polygon points="0,0 30,-18 30,17 0,35" fill="#0369a1" />
+    <!-- Pulse badge -->
+    <circle cx="0" cy="0" r="6" fill="#ffffff" />
+  </g>
+
+  <!-- 3D Isometric Kubernetes Node 2 (Worker Node Left) -->
+  <g transform="translate(150, 280)" class="iso-cube cube-worker1" filter="url(#cloudGlow)">
+    <polygon points="0,-28 25,-14 0,0 -25,-14" fill="#a78bfa" />
+    <polygon points="-25,-14 0,0 0,28 -25,14" fill="#7c3aed" />
+    <polygon points="0,0 25,-14 25,14 0,28" fill="#6d28d9" />
+    <circle cx="0" cy="0" r="4.5" fill="#ffffff" />
+  </g>
+
+  <!-- 3D Isometric Kubernetes Node 3 (Worker Node Right) -->
+  <g transform="translate(350, 280)" class="iso-cube cube-worker2" filter="url(#cloudGlow)">
+    <polygon points="0,-28 25,-14 0,0 -25,-14" fill="#06b6d4" />
+    <polygon points="-25,-14 0,0 0,28 -25,14" fill="#0891b2" />
+    <polygon points="0,0 25,-14 25,14 0,28" fill="#0e7490" />
+    <circle cx="0" cy="0" r="4.5" fill="#ffffff" />
+  </g>
+
+  <!-- Container Pod Cluster (Bottom Base) -->
+  <g transform="translate(250, 360)" class="iso-cube cube-storage" filter="url(#cloudGlow)">
+    <polygon points="0,-32 28,-16 0,0 -28,-16" fill="#34d399" />
+    <polygon points="-28,-16 0,0 0,30 -28,15" fill="#059669" />
+    <polygon points="0,0 28,-16 28,15 0,30" fill="#047857" />
+    <circle cx="0" cy="0" r="5" fill="#ffffff" />
+  </g>
+
+  <!-- Orbiting Micro Packets -->
+  <circle cx="200" cy="210" r="3.5" fill="#00f2fe" filter="url(#cloudGlow)"/>
+  <circle cx="300" cy="210" r="3.5" fill="#a78bfa" filter="url(#cloudGlow)"/>
+  <circle cx="250" cy="310" r="3.5" fill="#34d399" filter="url(#cloudGlow)"/>
+
+  <!-- Labels -->
+  <text x="250" y="70" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle">AUTONOMOUS MULTI-CLOUD</text>
+  <text x="250" y="440" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">TERRAFORM IAC • 99.999% ORCHESTRATION</text>
+</svg>

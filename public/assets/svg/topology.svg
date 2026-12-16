@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" id="svgTopologyDiagram">
+  <defs>
+    <!-- Glow filter -->
+    <filter id="cyberGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intenseGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur1" />
+      <feGaussianBlur stdDeviation="4" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="cyanBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <!-- Grid pattern -->
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.5" fill="rgba(0, 242, 254, 0.3)"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="800" height="500" fill="#090d16" rx="16" />
+  <rect width="800" height="500" fill="url(#gridPattern)" rx="16" />
+
+  <!-- Ambient Light Orbs -->
+  <circle cx="200" cy="150" r="120" fill="#00f2fe" opacity="0.06" filter="url(#intenseGlow)" />
+  <circle cx="600" cy="350" r="140" fill="#8b5cf6" opacity="0.08" filter="url(#intenseGlow)" />
+
+  <!-- CONNECTING BUS LINES (Paths for GSAP Packet Animation) -->
+  <g class="network-lines" stroke="rgba(79, 172, 254, 0.25)" stroke-width="2" fill="none">
+    <!-- User Ingress to Edge WAF -->
+    <path id="path-ingress-waf" d="M 120 250 L 230 250" />
+    <!-- Edge WAF to Load Balancer -->
+    <path id="path-waf-lb" d="M 270 250 L 370 250" />
+    <!-- Load Balancer to Pod A (Top) -->
+    <path id="path-lb-podA" d="M 410 250 C 460 250, 460 140, 520 140" />
+    <!-- Load Balancer to Pod B (Middle) -->
+    <path id="path-lb-podB" d="M 410 250 L 520 250" />
+    <!-- Load Balancer to Pod C (Bottom) -->
+    <path id="path-lb-podC" d="M 410 250 C 460 250, 460 360, 520 360" />
+    <!-- Pods to Sharded Data / AI Lake -->
+    <path id="path-podA-data" d="M 600 140 C 650 140, 650 220, 690 230" />
+    <path id="path-podB-data" d="M 600 250 L 690 250" />
+    <path id="path-podC-data" d="M 600 360 C 650 360, 650 280, 690 270" />
+  </g>
+
+  <!-- ANIMATED PULSE PACKETS (GSAP Controlled) -->
+  <g class="packet-pulses" fill="#00f2fe" filter="url(#cyberGlow)">
+    <circle class="data-packet p1" r="4.5" cx="120" cy="250" />
+    <circle class="data-packet p2" r="4.5" cx="250" cy="250" />
+    <circle class="data-packet p3" r="4.5" cx="390" cy="250" />
+    <circle class="data-packet p4" r="4.5" cx="520" cy="140" />
+    <circle class="data-packet p5" r="4.5" cx="520" cy="250" />
+    <circle class="data-packet p6" r="4.5" cx="520" cy="360" />
+  </g>
+
+  <!-- NODES -->
+  <!-- 1. Global Ingress -->
+  <g class="topo-node" id="node-ingress" transform="translate(100, 250)" cursor="pointer">
+    <circle r="36" fill="rgba(15, 23, 42, 0.85)" stroke="#00f2fe" stroke-width="2" filter="url(#cyberGlow)" />
+    <circle r="44" fill="none" stroke="rgba(0, 242, 254, 0.3)" stroke-width="1.5" stroke-dasharray="4 4" class="rotating-ring" />
+    <!-- Global Users Icon -->
+    <path d="M-12 6 C-12 0, -6 -2, 0 -2 C6 -2, 12 0, 12 6 Z M0 -4 A5 5 0 1 0 0 -14 A5 5 0 1 0 0 -4 Z" fill="#00f2fe" />
+    <text x="0" y="58" fill="#94a3b8" font-size="12" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">INGRESS (45k rps)</text>
+    <text x="0" y="74" fill="#38bdf8" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle">Edge CDN Anycast</text>
+  </g>
+
+  <!-- 2. Zero-Trust Cyber Shield / WAF -->
+  <g class="topo-node" id="node-shield" transform="translate(250, 250)" cursor="pointer">
+    <circle r="32" fill="rgba(15, 23, 42, 0.9)" stroke="#10b981" stroke-width="2" filter="url(#cyberGlow)" />
+    <!-- Shield Icon -->
+    <path d="M0 -14 L12 -9 V2 C12 8, 5 14, 0 16 C-5 14, -12 8, -12 2 V-9 Z" fill="none" stroke="#10b981" stroke-width="2" />
+    <polyline points="-5 0 -1 4 6 -3" fill="none" stroke="#10b981" stroke-width="2" />
+    <text x="0" y="52" fill="#10b981" font-size="12" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">ZERO-TRUST WAF</text>
+    <text x="0" y="68" fill="#6ee7b7" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle">AI DDoS Filter</text>
+  </g>
+
+  <!-- 3. Smart Envoy / Ingress LB -->
+  <g class="topo-node" id="node-lb" transform="translate(390, 250)" cursor="pointer">
+    <rect x="-30" y="-30" width="60" height="60" rx="14" fill="rgba(15, 23, 42, 0.9)" stroke="#38bdf8" stroke-width="2" filter="url(#cyberGlow)" />
+    <!-- Load Balancer Icon -->
+    <path d="M-12 -12 L12 12 M-12 12 L12 -12" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="5" fill="#00f2fe" />
+    <text x="0" y="52" fill="#38bdf8" font-size="12" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">ENVOY MESH</text>
+    <text x="0" y="68" fill="#94a3b8" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle">&lt; 1.2ms Routing</text>
+  </g>
+
+  <!-- 4. Microservices Pod Cluster -->
+  <!-- Pod A: Auth & Identity -->
+  <g class="topo-node" id="node-podA" transform="translate(560, 140)" cursor="pointer">
+    <rect x="-42" y="-22" width="84" height="44" rx="8" fill="rgba(24, 30, 48, 0.95)" stroke="#8b5cf6" stroke-width="1.8" filter="url(#cyberGlow)"/>
+    <circle cx="-24" cy="0" r="5" fill="#10b981" />
+    <text x="5" y="4" fill="#e2e8f0" font-size="11" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">POD: AUTH</text>
+    <text x="0" y="36" fill="#a78bfa" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle">v2.4.1 (12 Replicas)</text>
+  </g>
+
+  <!-- Pod B: AI & Neural Engine -->
+  <g class="topo-node" id="node-podB" transform="translate(560, 250)" cursor="pointer">
+    <rect x="-42" y="-22" width="84" height="44" rx="8" fill="rgba(24, 30, 48, 0.95)" stroke="#ec4899" stroke-width="1.8" filter="url(#cyberGlow)"/>
+    <circle cx="-24" cy="0" r="5" fill="#00f2fe" />
+    <text x="5" y="4" fill="#e2e8f0" font-size="11" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">POD: AI LLM</text>
+    <text x="0" y="36" fill="#f472b6" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle">H100 Tensor Ops</text>
+  </g>
+
+  <!-- Pod C: Core Transaction Engine -->
+  <g class="topo-node" id="node-podC" transform="translate(560, 360)" cursor="pointer">
+    <rect x="-42" y="-22" width="84" height="44" rx="8" fill="rgba(24, 30, 48, 0.95)" stroke="#06b6d4" stroke-width="1.8" filter="url(#cyberGlow)"/>
+    <circle cx="-24" cy="0" r="5" fill="#10b981" />
+    <text x="5" y="4" fill="#e2e8f0" font-size="11" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">POD: CORE</text>
+    <text x="0" y="36" fill="#67e8f9" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle">Rust Microservices</text>
+  </g>
+
+  <!-- 5. Distributed Storage & Vector DB -->
+  <g class="topo-node" id="node-storage" transform="translate(710, 250)" cursor="pointer">
+    <cylinder-like>
+      <rect x="-24" y="-36" width="48" height="72" rx="10" fill="rgba(15, 23, 42, 0.95)" stroke="#f59e0b" stroke-width="2" filter="url(#cyberGlow)" />
+      <line x1="-24" y1="-12" x2="24" y2="-12" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 2" />
+      <line x1="-24" y1="12" x2="24" y2="12" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 2" />
+      <circle cx="0" cy="-24" r="3" fill="#10b981" />
+      <circle cx="0" cy="0" r="3" fill="#10b981" />
+      <circle cx="0" cy="24" r="3" fill="#10b981" />
+    </cylinder-like>
+    <text x="0" y="56" fill="#fbbf24" font-size="11" font-family="'JetBrains Mono', monospace" text-anchor="middle" font-weight="600">MULTI-REGION DB</text>
+    <text x="0" y="72" fill="#94a3b8" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="middle">PostgreSQL + Kafka</text>
+  </g>
+
+  <!-- Status HUD overlay in SVG corner -->
+  <g transform="translate(24, 24)">
+    <rect width="180" height="32" rx="6" fill="rgba(0, 242, 254, 0.08)" stroke="rgba(0, 242, 254, 0.3)" />
+    <circle cx="16" cy="16" r="4" fill="#10b981">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="30" y="20" fill="#38bdf8" font-size="11" font-family="'JetBrains Mono', monospace" font-weight="600">TOPOLOGY: OPTIMAL</text>
+  </g>
+  <g transform="translate(620, 24)">
+    <rect width="156" height="32" rx="6" fill="rgba(139, 92, 246, 0.08)" stroke="rgba(139, 92, 246, 0.3)" />
+    <text x="78" y="20" fill="#c084fc" font-size="11" font-family="'JetBrains Mono', monospace" font-weight="600" text-anchor="middle">LATENCY: 1.84ms</text>
+  </g>
+</svg>

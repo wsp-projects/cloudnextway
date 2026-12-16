@@ -1,0 +1,162 @@
+/* ==========================================================================
+   LUMINACRAFT DIGITAL - UNIQUE PURE CSS3 ANIMATIONS (NO GSAP)
+   Hardware-accelerated CSS keyframes, 3D float physics & scroll reveals
+   ========================================================================== */
+
+/* 1. Scroll Reveal Engine Classes */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="zoom-in"] {
+  transform: scale(0.92) translateY(20px);
+}
+
+[data-reveal="slide-left"] {
+  transform: translateX(-40px);
+}
+
+[data-reveal="slide-right"] {
+  transform: translateX(40px);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1) translateX(0);
+}
+
+/* 2. Floating Badges Physics */
+@keyframes floatGentle1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.2deg);
+  }
+}
+
+@keyframes floatGentle2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(-1.5deg);
+  }
+}
+
+@keyframes floatGentle3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+}
+
+.floating-badge-ui {
+  animation: floatGentle1 5s ease-in-out infinite;
+}
+
+.floating-badge-ai {
+  animation: floatGentle2 6s ease-in-out infinite;
+}
+
+.floating-badge-wp {
+  animation: floatGentle3 5.5s ease-in-out infinite 0.5s;
+}
+
+.floating-badge-react {
+  animation: floatGentle1 5.8s ease-in-out infinite 1s;
+}
+
+/* 3. Luminous Shimmer Light Beam */
+@keyframes shimmerBeam {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-text-bright {
+  background: linear-gradient(90deg, #4F46E5 0%, #EC4899 25%, #6366F1 50%, #4F46E5 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerBeam 6s linear infinite;
+}
+
+/* 4. Soft Aurora Mesh Orbs */
+.bright-ambient-orb {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.35;
+  animation: orbDrift 14s ease-in-out infinite alternate;
+}
+
+.orb-indigo {
+  background: radial-gradient(circle, #818CF8 0%, rgba(129, 140, 248, 0) 70%);
+  top: -80px;
+  left: 5%;
+}
+
+.orb-pink {
+  background: radial-gradient(circle, #F472B6 0%, rgba(244, 114, 182, 0) 70%);
+  top: 35%;
+  right: -60px;
+}
+
+.orb-cyan {
+  background: radial-gradient(circle, #38BDF8 0%, rgba(56, 189, 248, 0) 70%);
+  bottom: 5%;
+  left: 20%;
+}
+
+@keyframes orbDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, 20px) scale(1.08); }
+  100% { transform: translate(-25px, -15px) scale(0.96); }
+}
+
+/* 5. Glowing Radial Card Gleam */
+.card-tilt-3d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.08),
+    transparent 50%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+
+.card-tilt-3d:hover::after {
+  opacity: 1;
+}
+
+/* 6. Rotating AI Star Sparkle */
+@keyframes spinSparkle {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.icon-sparkle-spin {
+  display: inline-block;
+  animation: spinSparkle 8s linear infinite;
+}
