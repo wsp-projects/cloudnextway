@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "@/styles/style.css";
@@ -65,6 +66,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </Config>
+        <Analytics />
       </body>
     </html>
   );
